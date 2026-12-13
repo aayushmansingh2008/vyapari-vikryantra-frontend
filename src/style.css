@@ -7,3 +7,115 @@
 .aside-top > .brand { font-size: 21px; line-height: 1.15; letter-spacing: -0.04em; }
 /* AI forecast workspace: matches the existing Royal Analytics theme. */
 .forecast-form fieldset{border:0;padding:0;margin:0;min-width:0}.forecast-form fieldset:disabled{opacity:.7}.forecast-form .mapping label{min-width:0}.forecast-form input[type=file]{width:100%;max-width:100%;padding:9px;font-size:12px}.forecast-form label small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.forecast-form .forecast-file{color:var(--primary-dark);font-weight:600}.forecast-divider{border-top:1px solid var(--border);margin:24px 0}.forecast-pill{display:inline-block;background:#EDE9FE;color:var(--primary-dark);border-radius:20px;padding:6px 12px;font-size:11px;font-weight:750;white-space:nowrap}.forecast-progress{display:flex;align-items:center;gap:12px;margin-top:16px}.forecast-progress .spinner{flex:none}.forecast-company{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#241638,#51307D);color:#fff;padding:24px;border-radius:13px;margin:22px 0 12px;overflow-wrap:anywhere}.forecast-company p{color:#E5D8F3;margin-top:8px}.forecast-company h2{color:#fff}.forecast-downloads{margin-bottom:18px}.forecast-status{display:inline-block;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}.forecast-status.reorder{background:#FEF3C7;color:#92400E}.forecast-status.hold{background:#DCFCE7;color:#166534}.forecast-chart{padding:19px;min-width:0}.forecast-legend{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:11px;color:var(--muted)}.forecast-legend span{display:flex;align-items:center;gap:5px}.forecast-legend i{width:9px;height:9px;border-radius:2px}.series-0{background:#7C3AED}.series-1{background:#DB2777}.series-2{background:#B69AEF}.forecast-bars{display:flex;gap:10px;justify-content:space-around;align-items:stretch;height:210px;padding-top:16px;border-bottom:1px solid var(--border)}.forecast-week{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}.forecast-bar-group{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:150px}.forecast-bar-wrap{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1;max-width:35px;height:100%;min-width:0}.forecast-bar-wrap span{font-size:9px;font-weight:600;color:var(--muted);white-space:nowrap}.forecast-bar{width:100%;border-radius:4px 4px 0 0;min-height:0}.forecast-week small{font-size:10px;margin:8px 0;overflow-wrap:anywhere}.forecast-financial .kpi strong{overflow-wrap:anywhere;font-size:clamp(17px,1.9vw,27px)}@media(max-width:720px){.forecast-company{padding:17px}.forecast-bar-wrap span{font-size:8px}.forecast-chart{padding:12px}.forecast-bars{gap:4px}.forecast-week small{font-size:9px}.forecast-downloads .btn{white-space:normal}}
+
+
+
+
+
+
+
+/* =========================================================
+   PREMIUM FINTECH / BI VISUAL UPGRADE (SAFE CSS ADD-ON)
+   ========================================================= */
+
+/* 1. Architectural Dot-Grid + Ambient Aurora Canvas */
+main {
+  background-color: #f7f6fc !important;
+  background-image:
+    radial-gradient(at 88% 8%, rgba(124, 58, 237, 0.11) 0px, transparent 48%),
+    radial-gradient(at 12% 92%, rgba(219, 39, 119, 0.08) 0px, transparent 45%),
+    radial-gradient(#dcd6eb 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 24px 24px !important;
+}
+
+/* 2. Deep Obsidian-Violet Sidebar with Subtle Glow */
+aside {
+  background: linear-gradient(180deg, #161026 0%, #0f0a1c 100%) !important;
+  border-right: 1px solid rgba(167, 139, 250, 0.14) !important;
+  box-shadow: 6px 0 30px rgba(15, 10, 28, 0.18) !important;
+}
+
+aside .nav.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%) !important;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+/* 3. Frosted Glass Topbar */
+.topbar {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1) !important;
+}
+
+/* 4. Elevated Glassmorphic Cards (Keeps Plotly Charts 100% Crisp) */
+.panel {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(124, 58, 237, 0.12) !important;
+  box-shadow:
+    0 4px 20px -2px rgba(24, 16, 48, 0.05),
+    0 1px 3px rgba(24, 16, 48, 0.03) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.panel:hover {
+  border-color: rgba(124, 58, 237, 0.26) !important;
+  box-shadow:
+    0 12px 28px -4px rgba(124, 58, 237, 0.1),
+    0 4px 10px -2px rgba(24, 16, 48, 0.04) !important;
+}
+
+/* 5. KPI Cards Accent Strip & Gradient Typography */
+.kpi {
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7c3aed, #db2777);
+  opacity: 0.85;
+}
+
+.kpi strong {
+  background: linear-gradient(135deg, #1e1338 20%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 6. Upgrade Empty State ("Bring your data to life.") */
+.panel.empty {
+  background:
+    radial-gradient(circle at top center, rgba(124, 58, 237, 0.07), transparent 65%),
+    rgba(255, 255, 255, 0.94) !important;
+  border: 1.5px dashed rgba(124, 58, 237, 0.28) !important;
+}
+
+/* 7. Tactile Gradient Primary Buttons */
+.btn.primary {
+  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%) !important;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.32) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.btn.primary:hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 7px 20px rgba(124, 58, 237, 0.42) !important;
+}
+
+/* 8. Subtle Pulse on the "Connected" Status Dot */
+.connection i, .live-dot {
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+  animation: pulseDot 2.2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
