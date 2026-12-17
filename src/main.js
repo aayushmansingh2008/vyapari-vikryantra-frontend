@@ -977,7 +977,7 @@ async function buildDatasetFromFile(file, overrideMap = null, opts = {}) {
     records,
   };
   if (new Blob([JSON.stringify(dataset)]).size > 15 * 1024 * 1024) {
-    throw Error('Dataset exceeds the safe request size (15 MB).');
+    throw Error('Dataset exceeds the safe request size (50 MB).');
   }
   return dataset;
 }
