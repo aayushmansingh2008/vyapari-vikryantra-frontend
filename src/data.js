@@ -121,7 +121,7 @@ function findHeaderRow(rows) {
 }
 
 export async function readFile(file) {
-  if (file.size > 15 * 1024 * 1024) throw Error('Choose a file smaller than 15 MB.');
+  if (file.size > 60 * 1024 * 1024) throw Error('Choose a file smaller than 60 MB.');
   let rows;
   if (/\.csv$/i.test(file.name)) {
     rows = parseCSV(await file.text());
@@ -131,7 +131,7 @@ export async function readFile(file) {
     await book.xlsx.load(await file.arrayBuffer());
     const ws = book.getWorksheet('Sales Register') || book.worksheets[0];
     if (!ws) throw Error('No worksheet found.');
-    if (ws.rowCount > 50001 || ws.columnCount > 200) throw Error('Maximum 50,000 records and 200 columns.');
+    if (ws.rowCount > 500001 || ws.columnCount > 200) throw Error('Maximum 500,000 records and 200 columns.');
     rows = [];
     for (let i = 1; i <= ws.rowCount; i++) {
       rows.push(Array.from({ length: ws.columnCount }, (_, j) => value(ws.getRow(i).getCell(j + 1).value)));
@@ -142,7 +142,7 @@ export async function readFile(file) {
 
   rows = rows.filter(r => r.some(c => String(c ?? '').trim()));
   if (rows.length < 2) throw Error('Include a header and at least one record.');
-  if (rows.length > 50001) throw Error('Maximum 50,000 records.');
+  if (rows.length > 500001) throw Error('Maximum 500,000 records.');
 
   const headerIdx = findHeaderRow(rows);
   const headers = rows[headerIdx].map((v, i) => String(v ?? '').trim() || `Column ${i + 1}`);
@@ -165,7 +165,6 @@ function dateValue(v) {
   if (v instanceof Date && !Number.isNaN(v.getTime())) {
     return v.toISOString().slice(0, 10);
   }
-  // Excel serial date number
   if (typeof v === 'number' && v > 20000 && v < 80000) {
     const d = new Date(Math.round((v - 25569) * 86400 * 1000));
     if (!Number.isNaN(d.getTime())) return d.toISOString().slice(0, 10);
@@ -173,14 +172,12 @@ function dateValue(v) {
   const s = String(v ?? '').trim();
   if (!s) return null;
 
-  // YYYY-MM-DD (with optional time)
   const iso = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (iso) {
     const out = `${iso[1]}-${pad2(iso[2])}-${pad2(iso[3])}`;
     if (validDate(out)) return out;
   }
 
-  // DD-MM-YYYY or DD/MM/YYYY (default to DD-MM-YYYY for Indian/Tally formats unless middle > 12)
   const dmy = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
   if (dmy) {
     let a = Number(dmy[1]), b = Number(dmy[2]), y = Number(dmy[3]);
@@ -194,7 +191,6 @@ function dateValue(v) {
     if (validDate(out)) return out;
   }
 
-  // Fallback: natural language dates like "15 Jan 2026"
   const parsed = new Date(s);
   if (!Number.isNaN(parsed.getTime())) {
     const out = `${parsed.getFullYear()}-${pad2(parsed.getMonth() + 1)}-${pad2(parsed.getDate())}`;

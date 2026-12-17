@@ -1721,3 +1721,167 @@ footer {
     padding: 14px 8px 5px;
   }
 }
+
+
+/* ======================== UNIFIED UPLOAD HUB & STATUS CHIPS ======================== */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: var(--text);
+  box-shadow: 0 4px 12px -4px rgba(20, 17, 15, 0.08);
+  transition: transform 0.2s var(--ease), border-color 0.2s ease, background 0.2s ease;
+}
+.status-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
+  background: var(--surface-strong);
+}
+.status-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #A8A29E;
+  flex-shrink: 0;
+}
+.status-chip b { font-weight: 700; }
+.status-chip span {
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+}
+.status-chip.ready i { background: #10B981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.65); }
+.status-chip.busy i { background: var(--accent); animation: pulseBeacon 1.2s infinite; }
+.status-chip.warn i { background: #DC2626; }
+
+.current {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+.drop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.drop-card .drop { min-height: 185px; }
+.drop.stock {
+  border-color: rgba(245, 158, 11, 0.52);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.24), transparent 70%),
+    rgba(255, 251, 235, 0.82);
+}
+.drop.stock strong { color: #92400E; }
+.drop.loaded {
+  border-style: solid;
+  border-color: var(--primary);
+  background: rgba(255, 247, 237, 0.92);
+}
+.drop.loaded .empty-icon {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFF;
+  box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.45);
+}
+
+.upload-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 2px;
+}
+.inline-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.inline-select select {
+  padding: 5px 8px;
+  font-size: 11.5px;
+  border-radius: 7px;
+}
+.col-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.col-chips code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  background: rgba(28, 25, 23, 0.06);
+  color: #44403C;
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(28, 25, 23, 0.08);
+}
+.mini-links { display: flex; gap: 12px; align-items: center; font-size: 11.5px; }
+.link.danger { color: #DC2626; text-decoration-color: #FCA5A5; }
+
+/* Collapsible Advanced Mapping & Company Details */
+.company-details, .advanced-map { margin-top: 16px; }
+.company-details summary, .advanced-map summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.company-details summary::-webkit-details-marker,
+.advanced-map summary::-webkit-details-marker { display: none; }
+.company-details summary::before,
+.advanced-map summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.company-details[open] summary::before,
+.advanced-map[open] summary::before { transform: rotate(90deg); }
+
+/* Inventory Filter Pills */
+.filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill-btn {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pill-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+.pill-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-color: transparent;
+  color: #FFF;
+}
+
+@media (max-width: 1000px) {
+  .upload-grid { grid-template-columns: 1fr; }
+}
