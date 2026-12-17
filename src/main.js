@@ -820,7 +820,7 @@ async function draw() {
       if (!el.isConnected) continue;
       const c = state.result?.charts?.[el.dataset.plot];
       if (!c) continue;
-      const colorway = ['#059669', '#d97706', '#102d25', '#0d9488', '#ea580c', '#6366f1'];
+      const colorway = ['#EA580C', '#F59E0B', '#1C1917', '#D97706', '#FB923C', '#78350F'];
       const layout = {
         ...c.layout,
         title: { text: '' },
@@ -828,25 +828,25 @@ async function draw() {
         height: 290,
         paper_bgcolor: 'transparent',
         plot_bgcolor: 'transparent',
-        font: { family: 'Inter, system-ui, sans-serif', color: '#43594d', size: 11 },
+        font: { family: 'Plus Jakarta Sans, Inter, system-ui, sans-serif', color: '#57534E', size: 11 },
         margin: { l: 72, r: 25, t: 22, b: 65, ...c.layout?.margin },
         colorway,
       };
       const traces = (c.data || []).map((t, i) => {
-        const col = el.dataset.plot === 'growth_decline' ? null : ['#059669', '#d97706', '#102d25'][i % 3];
+        const col = el.dataset.plot === 'growth_decline' ? null : ['#EA580C', '#F59E0B', '#1C1917'][i % 3];
         if (t.type === 'pie') return { ...t, marker: { ...t.marker, colors: colorway } };
         if (t.type === 'bar' && el.dataset.plot !== 'growth_decline') {
           if (el.dataset.plot === 'revenue_comparison') {
-            const rankColors = { Highest: '#059669', Lowest: '#61746a', 'Other / tied': '#d97706', Incomplete: '#cbd5d1' };
+            const rankColors = { Highest: '#EA580C', Lowest: '#78716C', 'Other / tied': '#F59E0B', Incomplete: '#D6D3D1' };
             const legendColors = new Map(
               (c.data || []).filter(s => rankColors[s.name] && typeof s.marker?.color === 'string').map(s => [s.marker.color, rankColors[s.name]])
             );
             const ranks = {
-              'Highest complete period': '#059669',
-              'Lowest complete period': '#61746a',
-              'Complete period': '#d97706',
-              'Highest and lowest (tie)': '#d97706',
-              'Incomplete period': '#cbd5d1',
+              'Highest complete period': '#EA580C',
+              'Lowest complete period': '#78716C',
+              'Complete period': '#F59E0B',
+              'Highest and lowest (tie)': '#F59E0B',
+              'Incomplete period': '#D6D3D1',
             };
             const original = t.marker?.color;
             const mapped = Array.isArray(original)
@@ -856,7 +856,7 @@ async function draw() {
           }
           return { ...t, marker: { ...t.marker, color: Array.isArray(t.marker?.color) ? t.marker.color.map((_, j) => colorway[j % colorway.length]) : col } };
         }
-        if (t.type === 'scatter' && col) return { ...t, line: { ...t.line, color: col }, marker: { ...t.marker, color: col }, fillcolor: 'rgba(5,150,105,.12)' };
+        if (t.type === 'scatter' && col) return { ...t, line: { ...t.line, color: col }, marker: { ...t.marker, color: col }, fillcolor: 'rgba(234,88,12,.12)' };
         return t;
       });
       await Plotly.newPlot(el, traces, layout, { ...c.config, responsive: true, displaylogo: false });
@@ -976,8 +976,8 @@ async function buildDatasetFromFile(file, overrideMap = null, opts = {}) {
     coverage_complete: opts.complete ?? true,
     records,
   };
-  if (new Blob([JSON.stringify(dataset)]).size > 15 * 1024 * 1024) {
-    throw Error('Dataset exceeds the safe request size (50 MB).');
+  if (new Blob([JSON.stringify(dataset)]).size > 100 * 1024 * 1024) {
+    throw Error('Dataset exceeds the safe request size (100 MB).');
   }
   return dataset;
 }
